@@ -1,0 +1,229 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dahiya & Rana | Admin CMS</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,sans-serif;background:#081321;color:#f4f8ff}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-box,.panel,.card{background:#122238;border:1px solid #293e57;border-radius:12px;padding:24px}
+.login-box{width:100%;max-width:390px}
+h1{font-size:24px;margin-bottom:8px}
+h2{font-size:19px;margin-bottom:18px}
+p{color:#9aacc1;font-size:13px;line-height:1.7}
+label{display:block;font-size:12px;color:#a9bbcf;margin-top:15px}
+input,textarea{width:100%;padding:13px;background:#081321;border:1px solid #33465e;border-radius:7px;color:white;margin-top:7px;font:inherit}
+button{border:0;padding:12px 16px;border-radius:6px;background:#45d9ee;color:#061321;font-weight:800;cursor:pointer;margin-top:12px}
+button.secondary{background:#233750;color:white}
+.login-box button{width:100%}
+.error{color:#ff9292;margin-top:10px}
+.app{display:none;min-height:100vh}
+.sidebar{position:fixed;inset:0 auto 0 0;width:230px;background:#0b1a2c;padding:25px 16px;border-right:1px solid #26394f}
+.brand{font-weight:900;margin-bottom:30px}
+.brand span{color:#45d9ee}
+.nav button{display:block;width:100%;text-align:left;background:transparent;color:#bdcddd;font-weight:500;margin:5px 0}
+.nav button.active{background:#18364e;color:#45d9ee}
+.main{margin-left:230px;padding:30px;max-width:1400px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:25px;gap:15px}
+.top h1{margin-top:8px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:22px}
+.card small{color:#9aacc1}
+.card strong{display:block;color:#45d9ee;font-size:28px;margin-top:12px}
+.panel{margin-top:18px}
+.page.hidden{display:none}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1}
+table{width:100%;border-collapse:collapse;margin-top:15px;font-size:13px}
+td,th{padding:12px;text-align:left;border-bottom:1px solid #293e57}
+th{color:#45d9ee}
+.action{padding:7px 10px;font-size:11px;margin:2px}
+.note{color:#f2c878;margin-top:14px;font-size:12px}
+@media(max-width:700px){
+.sidebar{position:static;width:100%;padding:15px}
+.brand{margin-bottom:12px}
+.nav{display:flex;overflow-x:auto;gap:4px}
+.nav button{white-space:nowrap;width:auto}
+.main{margin:0;padding:16px}
+.cards{grid-template-columns:1fr 1fr}
+.top{align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+<div class="login-box">
+<h1>DAHIYA <span style="color:#45d9ee">& RANA</span></h1>
+<p>CONTENT MANAGEMENT SYSTEM</p>
+<label>Demo Admin Password</label>
+<input id="password" type="password" placeholder="Enter password">
+<button onclick="login()">LOGIN TO DASHBOARD</button>
+<div id="error" class="error"></div>
+<p class="note">Demo only. Not secure for a live business website.</p>
+</div>
+</div>
+
+<div class="app" id="app">
+<aside class="sidebar">
+<div class="brand">DAHIYA <span>& RANA</span></div>
+<div class="nav">
+<button class="active" onclick="page('dashboard',this)">Dashboard</button>
+<button onclick="page('products',this)">Products</button>
+<button onclick="page('content',this)">Content</button>
+<button onclick="page('enquiries',this)">Enquiries</button>
+<button onclick="page('settings',this)">Settings</button>
+<button onclick="logout()">Logout</button>
+</div>
+</aside>
+
+<main class="main">
+<div class="top">
+<div><p>ADMIN CONTROL CENTER</p><h1 id="heading">Dashboard</h1></div>
+<a href="../" target="_blank"><button class="secondary">View Website ↗</button></a>
+</div>
+
+<div id="dashboard" class="page">
+<div class="cards">
+<div class="card"><small>Total Products</small><strong id="total">20</strong></div>
+<div class="card"><small>Enquiries</small><strong>0</strong></div>
+<div class="card"><small>System</small><strong style="font-size:18px">DEMO</strong></div>
+</div>
+<div class="panel">
+<h2>Welcome to your CMS</h2>
+<p>Manage your product catalogue and company content from this dashboard.</p>
+<p class="note">This version is a front-end demo. Changes are stored only in this browser and are not published to the public website.</p>
+</div>
+</div>
+
+<div id="products" class="page hidden">
+<div class="panel">
+<h2>Add Product</h2>
+<label>Product Name</label>
+<input id="pname" placeholder="Product name">
+<label>Description</label>
+<textarea id="pdesc" placeholder="Description"></textarea>
+<label>Image URL</label>
+<input id="pimage" placeholder="Image URL">
+<button onclick="addProduct()">ADD PRODUCT</button>
+</div>
+<div class="panel">
+<h2>Product List</h2>
+<div style="overflow-x:auto">
+<table>
+<thead><tr><th>Product</th><th>Description</th><th>Action</th></tr></thead>
+<tbody id="list"></tbody>
+</table>
+</div>
+</div>
+</div>
+
+<div id="content" class="page hidden">
+<div class="panel">
+<h2>Company Content</h2>
+<label>Company Name</label>
+<input id="company" value="Dahiya & Rana Group">
+<label>Tagline</label>
+<input id="tagline" value="Electrical Engineering & Industrial Solutions">
+<label>About Company</label>
+<textarea id="about" rows="5">Delivering dependable electrical panel solutions and engineering-focused services.</textarea>
+<button onclick="saveContent()">SAVE CONTENT</button>
+<p id="saved" class="note"></p>
+</div>
+</div>
+
+<div id="enquiries" class="page hidden">
+<div class="panel">
+<h2>Customer Enquiries</h2>
+<p>Connect a secure database and enquiry form to receive customer messages here.</p>
+</div>
+</div>
+
+<div id="settings" class="page hidden">
+<div class="panel">
+<h2>Admin Settings</h2>
+<p>This demo login is not secure. Do not store confidential information here.</p>
+<label>New demo password</label>
+<input id="newpass" type="password">
+<button onclick="changePassword()">CHANGE PASSWORD</button>
+<p id="message" class="note"></p>
+</div>
+</div>
+</main>
+</div>
+
+<script>
+let pass="RoyAdmin2026";
+const starter=[
+"Power Distribution Panels","MCC Panels","PCC Panels","APFC Panels",
+"LT Panels","Control Panels","PLC Panels","VFD Panels",
+"AMF Panels","Feeder Pillars","Metering Panels","Synchronizing Panels",
+"Bus Duct Systems","Relay Panels","Outdoor Panels","Indoor Panels",
+"Changeover Panels","Capacitor Panels","Automation Systems","Custom Electrical Solutions"
+];
+let products=starter.map(name=>({name,description:"Electrical product category",image:""}));
+
+function login(){
+if(document.getElementById("password").value===pass){
+document.getElementById("login").style.display="none";
+document.getElementById("app").style.display="block";
+render();
+}else document.getElementById("error").textContent="Incorrect password";
+}
+function logout(){
+document.getElementById("app").style.display="none";
+document.getElementById("login").style.display="grid";
+document.getElementById("password").value="";
+}
+function page(id,btn){
+document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));
+document.getElementById(id).classList.remove("hidden");
+document.querySelectorAll(".nav button").forEach(x=>x.classList.remove("active"));
+btn.classList.add("active");
+document.getElementById("heading").textContent=id.charAt(0).toUpperCase()+id.slice(1);
+}
+function safe(s){
+return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function addProduct(){
+let name=document.getElementById("pname").value.trim();
+if(!name){alert("Enter product name");return}
+products.push({
+name,
+description:document.getElementById("pdesc").value.trim(),
+image:document.getElementById("pimage").value.trim()
+});
+document.getElementById("pname").value="";
+document.getElementById("pdesc").value="";
+document.getElementById("pimage").value="";
+render();
+}
+function deleteProduct(i){
+if(confirm("Delete this product?")){products.splice(i,1);render()}
+}
+function render(){
+document.getElementById("total").textContent=products.length;
+document.getElementById("list").innerHTML=products.map((p,i)=>`
+<tr><td>${safe(p.name)}</td><td>${safe(p.description)}</td>
+<td><button class="action" onclick="deleteProduct(${i})">DELETE</button></td></tr>`).join("");
+}
+function saveContent(){
+const data={
+company:document.getElementById("company").value,
+tagline:document.getElementById("tagline").value,
+about:document.getElementById("about").value
+};
+localStorage.setItem("dahiyaRanaContent",JSON.stringify(data));
+document.getElementById("saved").textContent="Saved in this browser only.";
+}
+function changePassword(){
+const value=document.getElementById("newpass").value;
+if(value.length<8){document.getElementById("message").textContent="Use at least 8 characters.";return}
+pass=value;
+document.getElementById("message").textContent="Password changed for this page session only.";
+}
+</script>
+</body>
+</html>
